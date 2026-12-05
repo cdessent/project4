@@ -1,0 +1,154 @@
+/* Page background and overall layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #00ffd5;
+}
+h1 {
+    color: #333;
+    text-align: center;
+}
+/* Main app card */
+.container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+/* Book list and individual book cards */
+.books-list, .goals-container {
+    margin-top: 20px;
+}
+.book-card, .goal-card {
+    background-color: #f9f9f9;
+    border-left: 4px solid #004439;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.books-list h3, .goal-card h3 {
+    margin-top: 0;
+    color: #333;
+}
+.book-card p, .goal-card p {
+    margin: 5px 0;
+    color: #666;
+}
+/* Form field spacing and shared input styling */
+.form-group {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+/* Shared button appearance and hover state */
+button {
+    background-color: #007e77;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    background-color: #004439;
+}
+/* Search row layout */
+.search-container {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+}
+.search-container input {
+    flex-grow: 1;
+}
+/* Tab navigation and active tab appearance */
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+.tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: #f1f1f1;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    margin-right: 5px;
+}
+.tab.active {
+    background-color: white;
+    border-bottom: 1px solid white;
+    margin-bottom: -1px;
+}
+/* Show only the selected tab panel */
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+.json-display {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: monospace;
+    white-space: pre;
+}
+/* Goal input and button spacing */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+.priority-options {
+    display: flex;
+    gap: 12px;
+}
+
+.priority-options label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}
+
+.priority-options input {
+    width: auto;
+    padding: 0;
+}
+.date-fields {
+    display: flex;
+    gap: 15px;
+}
+
+.date-fields > div {
+    flex: 1;
+}
+#goal-list input[type="checkbox"] {
+    width: auto;
+}
+
+.goal-card.completed {
+    opacity: 0.5;
+}

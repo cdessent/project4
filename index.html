@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Book Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Creating the container -->
+    <div class="container">
+        <h1>Personal Book Tracker</h1>
+
+        <!-- Creates the tabs for the book tracker. -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('view')">View Books</div>
+            <div class="tab" onclick="switchTab('add')">Add Book</div>
+            <div class="tab" onclick="switchTab('goal')">Book Goals</div>
+        </div>
+
+        <!-- View Books tab. -->
+        <div id="view-books" class="tab-content active"> 
+            <div class="search-container"> <!-- Search controls. -->
+                <input type="text" id="search-input" placeholder="Search books...">
+                <button onclick="searchBooks()">Search</button>
+                <button onclick="resetSearch()">Reset</button>
+            </div>
+
+            <div id="books-list" class="books-list"> 
+                <!-- Books will be displayed here. -->
+            </div>
+        </div> <!-- closes View Books -->
+
+        <!-- Add Book tab. -->
+        <div id="add-book" class="tab-content"> 
+            <h2>Add New Book</h2>
+            <form id="book-form" onsubmit="return addBook()"> <!-- Form for adding a new book. -->
+                <div class="form-group"> <!-- Book title field. -->
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" required>
+                </div>
+
+                <div class="form-group"> <!-- Book author field. -->
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" required>
+                </div>
+
+                <div class="form-group"> <!-- Book genre field. -->
+                    <label for="genre">Genre:</label>
+                    <input type="text" id="genre" required>
+                </div>
+
+                <div class="form-group date-fields">
+                    <div>
+                        <label for="start-date">Start Date:</label>
+                        <input type="date" id="start-date">
+                    </div>
+
+                    <div>
+                        <label for="end-date">End Date:</label>
+                        <input type="date" id="end-date">
+                    </div>
+                </div>
+
+                <div class="form-group"> <!-- Book status field. -->
+                    <label for="status">Status:</label>
+                    <select id="status">
+                        <option value="to-read">To Read</option>
+                        <option value="reading">Reading</option>
+                        <option value="read">Read</option>
+                    </select>
+                </div>
+
+                <div class="form-group"> <!-- Book review field. -->
+                    <label for="review">Review:</label>
+                    <textarea id="review" rows="4" cols="50"></textarea>
+                </div>
+
+                <button type="submit">Add Book</button> <!-- Submits the new book form. -->
+            </form>
+        </div> <!-- closes Add Book -->
+
+        <!-- Book Goals tab. -->
+        <div id="book-goals" class="tab-content"> 
+            <h2>Book Goals</h2>
+
+            <div class="input-container"> <!-- Input fields for adding a new reading goal. --> 
+                <div class="input-group">
+                    <input type="text" id="goal-input" placeholder="Enter a reading goal...">
+
+                    <input type="date" id="goal-date">
+
+                    <div class="priority-options"> <!-- Checkboxes for selecting the priority of the reading goal. -->
+                        <label><input type="checkbox" name="goal-priority" value="high"> High</label>
+                        <label><input type="checkbox" name="goal-priority" value="medium"> Medium</label>
+                        <label><input type="checkbox" name="goal-priority" value="low"> Low</label>
+                    </div>
+                </div>
+
+                <div class="button-group"> <!-- Buttons for adding a goal and clearing the input fields. -->
+                    <button type="button" id="add-goal-button" onclick="addGoal()">Add Goal</button>
+                    <button type="button" id="clear-goal-input-button" onclick="clearGoalInput()">Clear Input</button>
+                </div>
+            </div>
+
+            <!-- Container for displaying the user's reading goals. -->
+            <div class="goals-container">
+                <h2>Your Reading Goals</h2>
+                <ul id="goal-list"></ul>
+            </div> <!-- closes goals-container -->
+        </div> <!-- closes book-goals -->
+    </div> <!-- closes container -->
+
+    <script src="script.js"></script>
+</body>
+</html>
